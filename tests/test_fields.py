@@ -5,11 +5,14 @@ from django.core.exceptions import ValidationError
 from django.db import connection, models
 from django.test import TestCase
 
-from .fields import YAMLField
+from yamlfield.fields import YAMLField
 
 
 class YAMLModel(models.Model):
     yaml = YAMLField()
+
+    class Meta:
+        app_label = "yamlfield"
 
 
 class YAMLFieldTest(TestCase):
@@ -87,9 +90,13 @@ class YAMLFieldTest(TestCase):
         """
         Test storing an OrderedDict
         """
-        ordered_data = collections.OrderedDict(
-            [("one", 1), ("two", 2), ("five", 5), ("seven", 7), ("ten", 10)]
-        )
+        ordered_data = collections.OrderedDict([
+            ("one", 1),
+            ("two", 2),
+            ("five", 5),
+            ("seven", 7),
+            ("ten", 10),
+        ])
         obj = YAMLModel.objects.create(yaml=[ordered_data])
         new_obj = YAMLModel.objects.get(id=obj.id)
         self.assertEqual(new_obj.yaml, [ordered_data])
