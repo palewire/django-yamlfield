@@ -7,7 +7,7 @@ A Django database field for storing [YAML](http://en.wikipedia.org/wiki/YAML) da
 Install this module
 
 ```bash
-pipenv install django-yamlfield
+pip install django-yamlfield
 ```
 
 Add it to one of your models.
@@ -24,9 +24,7 @@ class YourModel(models.Model):
 That's it! You can now start storing Python objects as YAML.
 
 ```python
-obj = YourModel.objects.create(
-    data={"a": "foo", "b": "baz"}
-)
+obj = YourModel.objects.create(data={"a": "foo", "b": "baz"})
 ```
 
 ### Other resources
