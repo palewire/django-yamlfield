@@ -60,8 +60,8 @@ class YAMLField(models.TextField):
         try:
             if isinstance(value, str):
                 return yaml.load(value, OrderedLoader)
-        except ValueError:
-            raise ValidationError("Enter valid YAML")
+        except (ValueError, yaml.YAMLError) as error:
+            raise ValidationError("Enter valid YAML") from error
         return value
 
     def get_prep_value(self, value: Any) -> Any:

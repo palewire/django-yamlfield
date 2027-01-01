@@ -137,3 +137,14 @@ class YAMLFieldTest(TestCase):
         obj = YAMLModel.objects.create(yaml=data)
         obj = YAMLModel.objects.get(id=obj.id)
         self.assertEqual(obj.yaml, data)
+
+    def test_invalid_yaml(self):
+        """
+        Test that malformed YAML raises a validation error
+        """
+        field = YAMLModel._meta.get_field("yaml")
+        # A parser error, a scanner error and a second document
+        for value in ("a: [1", "a: 'b", "a: 1\n---\nb: 2"):
+            with self.subTest(value=value):
+                with self.assertRaisesMessage(ValidationError, "Enter valid YAML"):
+                    field.to_python(value)
