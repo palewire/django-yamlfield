@@ -714,7 +714,7 @@ docs = [
     { name = "sphinx-palewire-theme", specifier = ">=0.2.0" },
 ]
 test = [
-    { name = "django", specifier = ">=4.2" },
+    { name = "django", specifier = ">=5.2" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-django" },

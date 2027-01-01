@@ -29,7 +29,7 @@ make verify
 ```
 
 Tests use an in-memory SQLite database and call no outside service. To try
-another Django series, run for example `make test DJANGO=4.2`.
+another Django series, run for example `make test DJANGO=5.2`.
 
 ## Documentation
 
