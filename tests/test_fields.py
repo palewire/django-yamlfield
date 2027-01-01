@@ -1,6 +1,7 @@
 import collections
 import json
 
+import pytest
 from django.core.exceptions import ValidationError
 from django.db import connection, models
 from django.test import TestCase
@@ -138,6 +139,7 @@ class YAMLFieldTest(TestCase):
         obj = YAMLModel.objects.get(id=obj.id)
         self.assertEqual(obj.yaml, data)
 
+    @pytest.mark.unit
     def test_invalid_yaml(self):
         """
         Test that malformed YAML raises a validation error
