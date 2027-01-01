@@ -6,7 +6,7 @@ PYTHON ?= python3
 PACKAGE ?= yamlfield
 COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
-# Set DJANGO=4.2 (for example) to run the tests against that Django series.
+# Set DJANGO=5.2 (for example) to run the tests against that Django series.
 DJANGO ?=
 # uv stops with "No environment file found" when UV_ENV_FILE names a file that
 # does not exist (common in a fresh worktree). Skip dotenv loading only when the

@@ -27,7 +27,7 @@ number by hand, and never create tags or releases without human approval.
 ### Testing against Django versions
 
 `make test` uses the Django version in `uv.lock`. To try another series, run for
-example `make test DJANGO=4.2`. CI tests Django 4.2, 5.2 and 6.0 on every Python
+example `make test DJANGO=5.2`. CI tests Django 5.2, 6.0 and 6.1 on every Python
 version each one supports. No test calls an outside service, so there are no
 `live` tests.
 
